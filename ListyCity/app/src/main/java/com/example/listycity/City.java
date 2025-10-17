@@ -1,5 +1,7 @@
 package com.example.listycity;
 
+import java.util.Objects;
+
 /**
  * Copyright 2025 Avery Dancocks
  *
@@ -92,5 +94,20 @@ public class City implements Comparable<City> {
         City that = (City) o;
         return this.city.equals(that.city) &&
                 this.province.equals(that.province);
+    }
+
+    /*Taken from: https://stackoverflow.com/questions/24433184/overriding-hashcode-with-a-class-with-two-generics-fields
+        Authored by: Holger
+        Taken by: Avery Dancocks
+        Taken on: 10/17/25
+    */
+    /**
+     * Returns an integer hash code for the city.
+     *
+     * @return hash code for the city object - Integer
+     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(city, province);
     }
 }
